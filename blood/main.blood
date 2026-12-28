@@ -1,0 +1,24 @@
+namespace manifest
+
+pub fn main() -> u8 fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() != 1 {
+            std.sys.Stdio.eprintln("usage: manifest PATH")
+            return 1
+        }
+        let data = std.sys.Fs.read_text(args[0])?
+        let pkg = std.json.Doc.parse(data)?
+        let root = pkg.root()
+        let .Some(n) = root.get("name") else { return 1 }
+        let .Some(v) = root.get("version") else { return 1 }
+        let .Some(name) = n.as_str() else { return 1 }
+        let .Some(version) = v.as_str() else { return 1 }
+        if name.contains("\x00") || version.contains("\x00") {
+            std.sys.Stdio.eprintln("expected strings without NUL bytes")
+            return 1
+        }
+        std.sys.Stdio.write_out("${name}@${version}\n")?
+        0
+    }
+}

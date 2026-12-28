@@ -1,0 +1,14 @@
+import json
+
+fn main() {
+    path = arg(1)
+    if path == "" || arg(2) != "" {
+        fail("usage: manifest PATH")
+    }
+    doc = readFile(path)?
+    fields = dict()
+    json.index(doc, mut fields)?
+    name = json.stringAt(doc, fields["name"])?
+    version = json.stringAt(doc, fields["version"])?
+    print(name + "@" + version)
+}
