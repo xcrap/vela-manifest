@@ -21,3 +21,7 @@ From the Vela workspace root, run the supplied example.
 ```
 
 See the [comparison harness](https://github.com/xcrap/vela/blob/main/apps/README.md) for matching inputs and verification.
+
+## License
+
+Vela Manifest is available under the [MIT License](LICENSE).
